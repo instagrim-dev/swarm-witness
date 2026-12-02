@@ -33,6 +33,7 @@ _adapter_spec = importlib.util.spec_from_file_location(
 if _adapter_spec is None or _adapter_spec.loader is None:
     raise ImportError("cannot load settlement classical adapter")
 _adapter_mod = importlib.util.module_from_spec(_adapter_spec)
+sys.modules[_adapter_spec.name] = _adapter_mod
 _adapter_spec.loader.exec_module(_adapter_mod)
 ClassicalAdapter = _adapter_mod.ClassicalAdapter
 
@@ -42,6 +43,7 @@ _compare_spec = importlib.util.spec_from_file_location(
 if _compare_spec is None or _compare_spec.loader is None:
     raise ImportError("cannot load settlement compare")
 _compare_mod = importlib.util.module_from_spec(_compare_spec)
+sys.modules[_compare_spec.name] = _compare_mod
 _compare_spec.loader.exec_module(_compare_mod)
 build_finding = _compare_mod.build_finding
 compare_observations = _compare_mod.compare_observations
@@ -53,6 +55,7 @@ _protocol_spec = importlib.util.spec_from_file_location(
 if _protocol_spec is None or _protocol_spec.loader is None:
     raise ImportError("cannot load settlement protocol")
 _protocol_mod = importlib.util.module_from_spec(_protocol_spec)
+sys.modules[_protocol_spec.name] = _protocol_mod
 _protocol_spec.loader.exec_module(_protocol_mod)
 CLAIM_ID = _protocol_mod.CLAIM_ID
 PROTOCOL_ID = _protocol_mod.PROTOCOL_ID
@@ -67,6 +70,7 @@ _spec = importlib.util.spec_from_file_location("ledger_claim_bmo_adapter", CLAIM
 if _spec is None or _spec.loader is None:
     raise ImportError("cannot load claim bmo_adapter")
 _bmo_adapter = importlib.util.module_from_spec(_spec)
+sys.modules[_spec.name] = _bmo_adapter
 _spec.loader.exec_module(_bmo_adapter)
 
 PIN_REV = "c8297333b3bf31ded96ca0e8b39c531d3bcea97f"
