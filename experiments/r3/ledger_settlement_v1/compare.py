@@ -29,6 +29,7 @@ _local_spec = importlib.util.spec_from_file_location(
 if _local_spec is None or _local_spec.loader is None:
     raise ImportError(f"cannot load {_LOCAL_PROTOCOL}")
 _local_protocol = importlib.util.module_from_spec(_local_spec)
+sys.modules[_local_spec.name] = _local_protocol
 _local_spec.loader.exec_module(_local_protocol)
 CLAIM_ID = _local_protocol.CLAIM_ID
 PROTOCOL_ID = _local_protocol.PROTOCOL_ID
@@ -44,6 +45,7 @@ _spec = importlib.util.spec_from_file_location("ledger_claim_v1_protocol_compare
 if _spec is None or _spec.loader is None:
     raise ImportError(f"cannot load {_CLAIM_PROTOCOL}")
 _claim_protocol = importlib.util.module_from_spec(_spec)
+sys.modules[_spec.name] = _claim_protocol
 _spec.loader.exec_module(_claim_protocol)
 project_ledger = _claim_protocol.project_state
 

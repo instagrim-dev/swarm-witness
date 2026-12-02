@@ -7,6 +7,7 @@ for the continuation named by the action. It does not execute BMO's settler.
 from __future__ import annotations
 
 import importlib.util
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -19,6 +20,7 @@ _local_spec = importlib.util.spec_from_file_location(
 if _local_spec is None or _local_spec.loader is None:
     raise ImportError(f"cannot load {_LOCAL_PROTOCOL}")
 _local_protocol = importlib.util.module_from_spec(_local_spec)
+sys.modules[_local_spec.name] = _local_protocol
 _local_spec.loader.exec_module(_local_protocol)
 PROTOCOL_ID = _local_protocol.PROTOCOL_ID
 Action = _local_protocol.Action
@@ -31,6 +33,7 @@ _spec = importlib.util.spec_from_file_location("ledger_claim_v1_protocol", _CLAI
 if _spec is None or _spec.loader is None:
     raise ImportError(f"cannot load {_CLAIM_PROTOCOL}")
 _claim_protocol = importlib.util.module_from_spec(_spec)
+sys.modules[_spec.name] = _claim_protocol
 _spec.loader.exec_module(_claim_protocol)
 project_ledger = _claim_protocol.project_state
 
